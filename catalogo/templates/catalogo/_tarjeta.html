@@ -1,0 +1,25 @@
+<article class="tarjeta">
+    <a href="{% url 'catalogo:detalle' producto.pk %}" class="tarjeta-media">
+        {% if producto.imagen_url %}
+            <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" loading="lazy">
+        {% else %}
+            <div class="tarjeta-placeholder">
+                <span>{{ producto.coleccion.nombre }}</span>
+            </div>
+        {% endif %}
+    </a>
+
+    <div class="tarjeta-cuerpo">
+        <p class="tarjeta-etiqueta">{{ producto.coleccion.nombre }}</p>
+        <h2 class="tarjeta-titulo">
+            <a href="{% url 'catalogo:detalle' producto.pk %}">{{ producto.nombre }}</a>
+        </h2>
+        {% if producto.descripcion %}
+            <p class="tarjeta-descripcion">{{ producto.descripcion|truncatewords:16 }}</p>
+        {% endif %}
+        <div class="tarjeta-pie">
+            <span class="precio">${{ producto.precio }}</span>
+            <a href="{% url 'catalogo:detalle' producto.pk %}" class="enlace-detalle">Ver pieza</a>
+        </div>
+    </div>
+</article>

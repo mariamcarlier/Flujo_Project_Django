@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
+</nav>
+
+<section class="detalle-joya">
+    <div class="detalle-imagen">
+        {% if producto.imagen_url %}
+            <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}">
+        {% else %}
+            <div class="tarjeta-placeholder detalle-placeholder">
+                <span>{{ producto.coleccion.nombre }}</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="detalle-info">
+        <p class="eyebrow">
+            {{ producto.coleccion.nombre }}
+            {% if producto.coleccion.temporada %}
+                &middot; {{ producto.coleccion.temporada }}
+            {% endif %}
+        </p>
+        <h1 class="titulo-pagina">{{ producto.nombre }}</h1>
+        <p class="detalle-precio">${{ producto.precio }}</p>
+
+        {% if producto.descripcion %}
+            <p class="detalle-descripcion">{{ producto.descripcion }}</p>
+        {% else %}
+            <p class="detalle-descripcion">Pieza artesanal de la línea {{ producto.coleccion.nombre }}.</p>
+        {% endif %}
+
+        <div class="detalle-acciones">
+            <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Ver todo el catálogo</a>
+            <a href="{% url 'catalogo:crear' %}" class="boton boton-primario">Registrar otra joya</a>
+        </div>
+    </div>
+</section>
+
+{% if relacionados %}
+    <section class="relacionados">
+        <h2 class="titulo-secundario">Más piezas de {{ producto.coleccion.nombre }}</h2>
+        <div class="grilla-productos">
+            {% for producto in relacionados %}
+                {% include 'catalogo/_tarjeta.html' %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

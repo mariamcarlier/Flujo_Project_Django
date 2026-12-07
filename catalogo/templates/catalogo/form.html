@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Nueva Joya{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
+</nav>
+
+<section class="panel-formulario">
+    <p class="eyebrow">Registro en catálogo</p>
+    <h1 class="titulo-pagina">Registrar nueva joya</h1>
+    <p class="subtitulo-pagina">Completa los datos de la pieza. Recuerda tener al menos una colección activa.</p>
+
+    <form method="post" class="formulario" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alerta alerta-error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="grupo-campo {% if field.name == 'activo' %}grupo-campo-inline{% endif %}">
+                <label for="{{ field.id_for_label }}" class="etiqueta-campo">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errores-campo">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="acciones-formulario">
+            <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Cancelar</a>
+            <button type="submit" class="boton boton-primario">Guardar joya</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo de Anillos{% endblock %}
+
+{% block content %}
+<section class="cabecera-seccion">
+    <div>
+        <p class="eyebrow">Colección curada</p>
+        <h1 class="titulo-pagina">Catálogo de Anillos</h1>
+        <p class="subtitulo-pagina">
+            {% if coleccion_activa %}
+                Mostrando {{ total_productos }} pieza{{ total_productos|pluralize:"s" }} de la colección <strong>{{ coleccion_activa.nombre }}</strong>.
+            {% else %}
+                Mostrando {{ total_productos }} pieza{{ total_productos|pluralize:"s" }} disponible{{ total_productos|pluralize:"s" }}.
+            {% endif %}
+        </p>
+    </div>
+    <a href="{% url 'catalogo:crear' %}" class="boton boton-secundario">+ Registrar joya</a>
+</section>
+
+{% if colecciones %}
+    <nav class="filtros" aria-label="Filtrar por colección">
+        <a href="{% url 'catalogo:lista' %}" class="chip {% if not coleccion_activa %}chip-activo{% endif %}">
+            Todas
+        </a>
+        {% for coleccion in colecciones %}
+            <a href="{% url 'catalogo:lista' %}?coleccion={{ coleccion.pk }}"
+               class="chip {% if coleccion_activa and coleccion_activa.pk == coleccion.pk %}chip-activo{% endif %}">
+                {{ coleccion.nombre }}
+            </a>
+        {% endfor %}
+    </nav>
+{% endif %}
+
+<section class="grilla-productos">
+    {% for producto in productos %}
+        {% include 'catalogo/_tarjeta.html' %}
+    {% empty %}
+        <div class="estado-vacio">
+            <h2>Aún no hay joyas registradas en esta vista</h2>
+            <p>Crea una colección en el panel administrativo y registra tu primera pieza.</p>
+            <a href="{% url 'catalogo:crear' %}" class="boton boton-primario">Registrar primera joya</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

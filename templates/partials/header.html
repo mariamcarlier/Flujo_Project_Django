@@ -1,0 +1,13 @@
+<header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+        <a href="{% url 'catalogo:lista' %}" class="marca">
+            <span class="marca-titulo">ORO DEL SOL</span>
+            <span class="marca-subtitulo">Alta Joyería</span>
+        </a>
+
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a href="{% url 'catalogo:lista' %}" class="nav-enlace">Catálogo</a>
+            <a href="{% url 'catalogo:crear' %}" class="boton boton-primario">Nueva joya</a>
+        </nav>
+    </div>
+</header>

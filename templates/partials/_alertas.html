@@ -1,0 +1,9 @@
+{% if messages %}
+    <section class="alertas" aria-label="Mensajes del sistema">
+        {% for message in messages %}
+            <div class="alerta alerta-{{ message.tags|default:'info' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
