@@ -101,3 +101,74 @@ class CatalogoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Producto.objects.count(), total_antes)
         self.assertContains(response, 'El precio debe ser mayor que cero.')
+
+    def test_editar_get_precarga_formulario(self):
+        response = self.client.get(
+            reverse('catalogo:editar', kwargs={'pk': self.producto_activo.pk})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Anillo Aura 18k')
+        self.assertContains(response, 'Guardar cambios')
+
+    def test_editar_post_valido_actualiza_y_redirige(self):
+        response = self.client.post(
+            reverse('catalogo:editar', kwargs={'pk': self.producto_activo.pk}),
+            {
+                'coleccion': self.coleccion_noche.pk,
+                'nombre': 'Anillo Aura Editado',
+                'descripcion': 'Descripción actualizada.',
+                'precio': '550000.00',
+                'imagen_url': '',
+                'activo': 'on',
+            },
+        )
+        self.assertRedirects(
+            response,
+            reverse('catalogo:detalle', kwargs={'pk': self.producto_activo.pk}),
+        )
+        self.producto_activo.refresh_from_db()
+        self.assertEqual(self.producto_activo.nombre, 'Anillo Aura Editado')
+        self.assertEqual(self.producto_activo.coleccion, self.coleccion_noche)
+        self.assertEqual(self.producto_activo.precio, Decimal('550000.00'))
+
+    def test_editar_post_invalido_no_modifica_producto(self):
+        response = self.client.post(
+            reverse('catalogo:editar', kwargs={'pk': self.producto_activo.pk}),
+            {
+                'coleccion': self.coleccion_oro.pk,
+                'nombre': 'Anillo Aura 18k',
+                'descripcion': 'Intento inválido.',
+                'precio': '-10.00',
+                'imagen_url': '',
+                'activo': 'on',
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'El precio debe ser mayor que cero.')
+        self.producto_activo.refresh_from_db()
+        self.assertEqual(self.producto_activo.precio, Decimal('480000.00'))
+
+    def test_eliminar_get_no_borra_y_muestra_confirmacion(self):
+        response = self.client.get(
+            reverse('catalogo:eliminar', kwargs={'pk': self.producto_activo.pk})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '¿Eliminar')
+        self.assertTrue(Producto.objects.filter(pk=self.producto_activo.pk).exists())
+
+    def test_eliminar_post_borra_y_redirige_a_lista(self):
+        response = self.client.post(
+            reverse('catalogo:eliminar', kwargs={'pk': self.producto_activo.pk})
+        )
+        self.assertRedirects(response, reverse('catalogo:lista'))
+        self.assertFalse(Producto.objects.filter(pk=self.producto_activo.pk).exists())
+
+    def test_editar_y_eliminar_pk_inexistente_devuelven_404(self):
+        self.assertEqual(
+            self.client.get(reverse('catalogo:editar', kwargs={'pk': 9999})).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.post(reverse('catalogo:eliminar', kwargs={'pk': 9999})).status_code,
+            404,
+        )
