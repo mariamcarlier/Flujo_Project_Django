@@ -35,8 +35,9 @@
         {% endif %}
 
         <div class="detalle-acciones">
-            <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Ver todo el catálogo</a>
-            <a href="{% url 'catalogo:crear' %}" class="boton boton-primario">Registrar otra joya</a>
+            <a href="{% url 'catalogo:editar' producto.pk %}" class="boton boton-primario">Editar joya</a>
+            <a href="{% url 'catalogo:eliminar' producto.pk %}" class="boton boton-peligro">Eliminar</a>
+            <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Volver al catálogo</a>
         </div>
     </div>
 </section>

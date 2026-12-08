@@ -126,6 +126,17 @@ a {
     background-color: var(--oro);
 }
 
+.boton-peligro {
+    background-color: transparent;
+    color: #8b2626;
+    border-color: #8b2626;
+}
+
+.boton-peligro:hover {
+    background-color: #8b2626;
+    color: var(--marfil);
+}
+
 /* Alertas */
 .alertas {
     display: grid;
@@ -394,6 +405,14 @@ a {
     border-radius: 16px;
     padding: 2.25rem;
     box-shadow: var(--sombra);
+}
+
+.panel-confirmacion {
+    border-color: rgba(139, 38, 38, 0.35);
+}
+
+.acciones-confirmacion {
+    margin-top: 1.75rem;
 }
 
 .formulario {

@@ -8,4 +8,6 @@ urlpatterns = [
     path('', views.lista, name='lista'),
     path('<int:pk>/', views.detalle, name='detalle'),
     path('nuevo/', views.crear, name='crear'),
+    path('<int:pk>/editar/', views.editar, name='editar'),
+    path('<int:pk>/eliminar/', views.eliminar, name='eliminar'),
 ]

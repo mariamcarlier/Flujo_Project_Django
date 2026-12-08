@@ -63,7 +63,9 @@ def crear(request):
                 request,
                 f'La joya "{producto.nombre}" se guardó correctamente.',
             )
-            return redirect('catalogo:detalle', pk=producto.pk)
+            if producto.activo:
+                return redirect('catalogo:detalle', pk=producto.pk)
+            return redirect('catalogo:lista')
         messages.error(
             request,
             'Revisa los campos del formulario antes de continuar.',
@@ -71,4 +73,61 @@ def crear(request):
     else:
         form = ProductoForm()
 
-    return render(request, 'catalogo/form.html', {'form': form})
+    return render(
+        request,
+        'catalogo/form.html',
+        {'form': form, 'modo_edicion': False},
+    )
+
+
+def editar(request, pk):
+    """Actualiza un producto existente pasando instance=producto al formulario."""
+    producto = get_object_or_404(
+        Producto.objects.select_related('coleccion'),
+        pk=pk,
+    )
+    if request.method == 'POST':
+        form = ProductoForm(request.POST, instance=producto)
+        if form.is_valid():
+            producto = form.save()
+            messages.success(
+                request,
+                f'La joya "{producto.nombre}" se actualizó correctamente.',
+            )
+            if producto.activo:
+                return redirect('catalogo:detalle', pk=producto.pk)
+            return redirect('catalogo:lista')
+        messages.error(
+            request,
+            'Revisa los campos del formulario antes de guardar los cambios.',
+        )
+    else:
+        form = ProductoForm(instance=producto)
+
+    return render(
+        request,
+        'catalogo/form.html',
+        {'form': form, 'producto': producto, 'modo_edicion': True},
+    )
+
+
+def eliminar(request, pk):
+    """Muestra confirmación en GET y elimina el producto solo cuando llega un POST."""
+    producto = get_object_or_404(
+        Producto.objects.select_related('coleccion'),
+        pk=pk,
+    )
+    if request.method == 'POST':
+        nombre = producto.nombre
+        producto.delete()
+        messages.success(
+            request,
+            f'La joya "{nombre}" se eliminó del catálogo.',
+        )
+        return redirect('catalogo:lista')
+
+    return render(
+        request,
+        'catalogo/confirmar_eliminar.html',
+        {'producto': producto},
+    )

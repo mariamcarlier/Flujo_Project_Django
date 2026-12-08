@@ -1,16 +1,26 @@
 {% extends 'base.html' %}
 
-{% block title %}Nueva Joya{% endblock %}
+{% block title %}{% if modo_edicion %}Editar {{ producto.nombre }}{% else %}Nueva Joya{% endif %}{% endblock %}
 
 {% block content %}
 <nav class="migas" aria-label="Ruta de navegación">
-    <a href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
+    {% if modo_edicion and producto.activo %}
+        <a href="{% url 'catalogo:detalle' producto.pk %}">&larr; Volver a {{ producto.nombre }}</a>
+    {% else %}
+        <a href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
+    {% endif %}
 </nav>
 
 <section class="panel-formulario">
-    <p class="eyebrow">Registro en catálogo</p>
-    <h1 class="titulo-pagina">Registrar nueva joya</h1>
-    <p class="subtitulo-pagina">Completa los datos de la pieza. Recuerda tener al menos una colección activa.</p>
+    {% if modo_edicion %}
+        <p class="eyebrow">Edición de pieza</p>
+        <h1 class="titulo-pagina">Editar {{ producto.nombre }}</h1>
+        <p class="subtitulo-pagina">Modifica los datos necesarios y guarda los cambios.</p>
+    {% else %}
+        <p class="eyebrow">Registro en catálogo</p>
+        <h1 class="titulo-pagina">Registrar nueva joya</h1>
+        <p class="subtitulo-pagina">Completa los datos de la pieza. Recuerda tener al menos una colección activa.</p>
+    {% endif %}
 
     <form method="post" class="formulario" novalidate>
         {% csrf_token %}
@@ -38,8 +48,14 @@
         {% endfor %}
 
         <div class="acciones-formulario">
-            <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Cancelar</a>
-            <button type="submit" class="boton boton-primario">Guardar joya</button>
+            {% if modo_edicion and producto.activo %}
+                <a href="{% url 'catalogo:detalle' producto.pk %}" class="boton boton-secundario">Cancelar</a>
+            {% else %}
+                <a href="{% url 'catalogo:lista' %}" class="boton boton-secundario">Cancelar</a>
+            {% endif %}
+            <button type="submit" class="boton boton-primario">
+                {% if modo_edicion %}Guardar cambios{% else %}Guardar joya{% endif %}
+            </button>
         </div>
     </form>
 </section>
