@@ -8,6 +8,7 @@ urlpatterns = [
     path('', RedirectView.as_view(pattern_name='catalogo:lista', permanent=False)),
     path('admin/', admin.site.urls),
     path('catalogo/', include('catalogo.urls')),
+    path('materiales/', include('materiales.urls')),
 ]
 
 if settings.DEBUG:
