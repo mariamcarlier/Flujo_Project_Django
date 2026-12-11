@@ -23,22 +23,22 @@ class Piedra(models.Model):
         ordering = ["tipo", "nombre"]
 
     def __str__(self):
-        return self.nombre
+        return f"{self.nombre} ({self.get_tipo_display()})"
 
 
 class Metal(models.Model):
-    """Catálogo de metales (oro, plata, fantasía)."""
+    """Catálogo de metales y sus variantes (oro 18k, plata 925, fantasía)."""
 
     class Tipo(models.TextChoices):
         ORO = "ORO", "Oro"
         PLATA = "PLA", "Plata"
         FANTASIA = "FAN", "Fantasía"
 
+    nombre = models.CharField(max_length=60, unique=True)  # Nuevo: permite variantes únicas
     tipo = models.CharField(
         max_length=3,
         choices=Tipo.choices,
-        default=Tipo.ORO,
-        unique=True,
+        default=Tipo.ORO,  # Sin unique=True para poder repetir el tipo (ej. varios oros)
     )
     descripcion = models.TextField(blank=True)
     activo = models.BooleanField(default=True)
@@ -46,7 +46,7 @@ class Metal(models.Model):
     class Meta:
         verbose_name = "metal"
         verbose_name_plural = "metales"
-        ordering = ["tipo"]
+        ordering = ["tipo", "nombre"]
 
     def __str__(self):
-        return self.get_tipo_display()
+        return f"{self.nombre} ({self.get_tipo_display()})"
