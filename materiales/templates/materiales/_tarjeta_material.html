@@ -1,0 +1,17 @@
+<article class="tarjeta">
+    <div class="tarjeta-cuerpo">
+        <p class="tarjeta-etiqueta">{{ material.get_tipo_display }}</p>
+        <h3 class="tarjeta-titulo">
+            <a href="{% url url_detalle material.pk %}">{{ material.nombre }}</a>
+        </h3>
+        {% if material.descripcion %}
+            <p class="tarjeta-descripcion">{{ material.descripcion|truncatewords:16 }}</p>
+        {% else %}
+            <p class="tarjeta-descripcion">Sin descripción registrada.</p>
+        {% endif %}
+        <div class="tarjeta-pie">
+            <a href="{% url url_detalle material.pk %}" class="enlace-detalle">Ver ficha</a>
+            <a href="{% url url_editar material.pk %}" class="enlace-detalle">Editar</a>
+        </div>
+    </div>
+</article>

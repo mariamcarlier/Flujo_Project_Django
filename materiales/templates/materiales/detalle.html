@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ material.nombre }}{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="{% url 'materiales:lista' %}">&larr; Volver a materiales</a>
+</nav>
+
+<section class="panel-formulario">
+    <p class="eyebrow">{{ etiqueta }} &middot; {{ material.get_tipo_display }}</p>
+    <h1 class="titulo-pagina">{{ material.nombre }}</h1>
+
+    <p class="subtitulo-pagina">
+        Estado:
+        {% if esta_activo %}
+            <strong>Activo</strong>
+        {% else %}
+            <strong>Inactivo</strong>
+        {% endif %}
+    </p>
+
+    {% if material.descripcion %}
+        <p class="detalle-descripcion">{{ material.descripcion }}</p>
+    {% else %}
+        <p class="detalle-descripcion">Sin descripción adicional.</p>
+    {% endif %}
+
+    <div class="detalle-acciones">
+        <a href="{% url url_editar material.pk %}" class="boton boton-primario">Editar {{ etiqueta|lower }}</a>
+        <a href="{% url url_eliminar material.pk %}" class="boton boton-peligro">Eliminar</a>
+        <a href="{% url 'materiales:lista' %}" class="boton boton-secundario">Volver al listado</a>
+    </div>
+</section>
+{% endblock %}

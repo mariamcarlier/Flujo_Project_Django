@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Materiales{% endblock %}
+
+{% block content %}
+<section class="cabecera-seccion">
+    <div>
+        <p class="eyebrow">Materia prima</p>
+        <h1 class="titulo-pagina">Piedras y Metales</h1>
+        <p class="subtitulo-pagina">Gestiona los materiales base de las piezas de Oro del Sol.</p>
+    </div>
+    <div class="detalle-acciones">
+        <a href="{% url 'materiales:piedra_crear' %}" class="boton boton-primario">+ Nueva piedra</a>
+        <a href="{% url 'materiales:metal_crear' %}" class="boton boton-secundario">+ Nuevo metal</a>
+    </div>
+</section>
+
+<section class="relacionados">
+    <h2 class="titulo-secundario">Piedras</h2>
+
+    <nav class="filtros" aria-label="Filtrar piedras por tipo">
+        <a href="{% url 'materiales:lista' %}{% if tipo_metal_activo %}?tipo_metal={{ tipo_metal_activo }}{% endif %}"
+           class="chip {% if not tipo_piedra_activo %}chip-activo{% endif %}">
+            Todas
+        </a>
+        {% for codigo, etiqueta in tipos_piedra %}
+            <a href="{% url 'materiales:lista' %}?tipo_piedra={{ codigo }}{% if tipo_metal_activo %}&tipo_metal={{ tipo_metal_activo }}{% endif %}"
+               class="chip {% if tipo_piedra_activo == codigo %}chip-activo{% endif %}">
+                {{ etiqueta }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="grilla-productos">
+        {% for material in piedras %}
+            {% include 'materiales/_tarjeta_material.html' with url_detalle='materiales:piedra_detalle' url_editar='materiales:piedra_editar' %}
+        {% empty %}
+            <div class="estado-vacio">
+                <p>No hay piedras registradas con este filtro.</p>
+                <a href="{% url 'materiales:piedra_crear' %}" class="boton boton-primario">Registrar piedra</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="relacionados">
+    <h2 class="titulo-secundario">Metales</h2>
+
+    <nav class="filtros" aria-label="Filtrar metales por tipo">
+        <a href="{% url 'materiales:lista' %}{% if tipo_piedra_activo %}?tipo_piedra={{ tipo_piedra_activo }}{% endif %}"
+           class="chip {% if not tipo_metal_activo %}chip-activo{% endif %}">
+            Todos
+        </a>
+        {% for codigo, etiqueta in tipos_metal %}
+            <a href="{% url 'materiales:lista' %}?tipo_metal={{ codigo }}{% if tipo_piedra_activo %}&tipo_piedra={{ tipo_piedra_activo }}{% endif %}"
+               class="chip {% if tipo_metal_activo == codigo %}chip-activo{% endif %}">
+                {{ etiqueta }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="grilla-productos">
+        {% for material in metales %}
+            {% include 'materiales/_tarjeta_material.html' with url_detalle='materiales:metal_detalle' url_editar='materiales:metal_editar' %}
+        {% empty %}
+            <div class="estado-vacio">
+                <p>No hay metales registrados con este filtro.</p>
+                <a href="{% url 'materiales:metal_crear' %}" class="boton boton-secundario">Registrar metal</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar {{ material.nombre }}{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="{% url url_detalle material.pk %}">&larr; Volver a {{ material.nombre }}</a>
+</nav>
+
+<section class="panel-formulario panel-confirmacion">
+    <p class="eyebrow">Confirmar eliminación</p>
+    <h1 class="titulo-pagina">¿Eliminar "{{ material.nombre }}"?</h1>
+    <p class="subtitulo-pagina">
+        Esta acción eliminará permanentemente este registro ({{ etiqueta }} &middot; {{ material.get_tipo_display }}).
+    </p>
+
+    <form method="post" class="acciones-formulario acciones-confirmacion">
+        {% csrf_token %}
+        <a href="{% url url_detalle material.pk %}" class="boton boton-secundario">Cancelar</a>
+        <button type="submit" class="boton boton-peligro">Sí, eliminar</button>
+    </form>
+</section>
+{% endblock %}
