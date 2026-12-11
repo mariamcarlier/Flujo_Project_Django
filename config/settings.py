@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'catalogo',
     'materiales',
     'categoria',
+    'transacciones',
 ]
 
 MIDDLEWARE = [
