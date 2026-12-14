@@ -1,88 +1,45 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
-from materiales.forms import PiedraForm
-
 from .forms import JoyasForm
 from .models import JoyasPerdidas
 
-def joya_detalle(request, pk):
-    
-    joyareporte = get_object_or_404(JoyasPerdidas, pk=pk)
-    contexto = {
-        'nombre': joyareporte,
-        'estado': joyareporte.activa,
-        'motivo': 'Joya Perdida',
-        'url_editar': 'transacciones:joya_editar',
-        'url_eliminar': 'transacciones:joya_eliminar',
-    }
-    return render(request, 'transacciones/detalle.html', contexto)
+def lista(request):
+    joyas = JoyasPerdidas.objects.filter(estado=True).order_by('-fecha','nombre')
+    return render(request, 'transacciones/lista.html', {'joyas': joyas})
 
+def joya_detalle(request, pk):
+    joya = get_object_or_404(JoyasPerdidas, pk=pk)
+    return render(request, 'transacciones/detalle.html' , {'joya':joya})
 
 def joya_crear(request):
-
     if request.method == 'POST':
         form = JoyasForm(request.POST)
         if form.is_valid():
             joya = form.save()
-            messages.success(
-                request,
-                f'La joya "{joya.nombre}" se guardó correctamente.',
-            )
+            messages.success(request, f'"{joya.nombre}" se guardó correctamente.')
             return redirect('transacciones:joya_detalle', pk=joya.pk)
-        messages.error(request, 'Revisa los campos del formulario de joya.')
-    else:
+    else:  
         form = JoyasForm()
-
-    return render(
-        request,
-        'transacciones/form.html',
-        {'form': form, 'etiqueta': 'Joya', 'sede': False},
-    )
+    return render(request, 'transacciones/form.html', {'form': form})  
 
 
 def joya_editar(request, pk):
-    joyas_editar = get_object_or_404(JoyasPerdidas, pk=pk)
+    joya = get_object_or_404(JoyasPerdidas, pk=pk)
     if request.method == 'POST':
-        form = JoyasForm(request.POST, instance=piedra)
+        form = JoyasForm(request.POST, instance=joya)
         if form.is_valid():
-            piedra = form.save()
-            messages.success(
-                request,
-                f'La joya "{joyas_editar.nombre}" se actualizó correctamente.',
-            )
-            return redirect('transacciones:joya_detalle', pk=joyas_editar.pk)
-        messages.error(request, 'Revisa los campos antes de guardar los cambios.')
-    else:
-        form = PiedraForm(instance=piedra)
+            joya = form.save()
+            messages.success(request, f'"{joya.nombre}" se actualizó correctamente.')
+            return redirect('transacciones:joya_detalle', pk=joya.pk)
+    else:  # <-- Alineado con "if request.method == 'POST':"
+        form = JoyasForm(instance=joya)
+    return render(request, 'transacciones/form.html', {'form': form, 'joya': joya})  # <-- A 4 espacios
 
-    return render(
-        request,
-        'transacciones/form.html',
-        {
-            'form': form,
-            'motivo': 'Joya Perdida',
-            'estado': joyas_editar.activa,
-            'modo_edicion': True,
-            'url_detalle': 'transacciones:joya_detalle',
-        },
-    )
-    
 def joya_eliminar(request, pk):
-    
-    joyasreporte = get_object_or_404(JoyasPerdidas, pk=pk)
+    joya = get_object_or_404(JoyasPerdidas, pk=pk)
     if request.method == 'POST':
-        nombre = joyasreporte.nombre
-        joyasreporte.delete()
-        messages.success(request, f'El reporte de la joya "{nombre}" se eliminó correctamente.')
-        return redirect('reporte:lista')
-
-    return render(
-        request,
-        'transaccciones/confirmar_eliminar.html',
-        {
-            'nombre': joyasreporte,
-            'motivo': 'Joya Perdida',
-            
-        },
-    )
+        joya.delete()
+        messages.success(request, f'"{joya.nombre}" se eliminó correctamente.')
+        return redirect('transacciones:lista')
+    return render(request, 'transacciones/confirmar_eliminar.html', {'joya': joya})
