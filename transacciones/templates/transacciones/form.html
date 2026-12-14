@@ -1,2 +1,21 @@
-{{% extends "base.html" %}}
+{% extends 'base.html' %}
 
+{% block title %}{% if joya %}Editar reporte{% else %}Nuevo reporte{% endif %}{% endblock %}
+
+{% block content %}
+<section class="panel-formulario">
+    <h1 class="titulo-pagina">
+        {% if joya %}Editar: {{ joya.nombre }}{% else %}Reportar joya perdida{% endif %}
+    </h1>
+
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="acciones-formulario">
+            <a href="{% url 'transacciones:lista' %}" class="boton boton-secundario">Cancelar</a>
+            <button type="submit" class="boton boton-primario">Guardar</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

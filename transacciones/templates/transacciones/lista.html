@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Joyas Perdidas{% endblock %}
+
+{% block content %}
+<section class="cabecera-seccion">
+    <div>
+        <h1 class="titulo-pagina">Joyas Perdidas</h1>
+        <p class="subtitulo-pagina">Registro de incidencias y reportes.</p>
+    </div>
+    <a href="{% url 'transacciones:joya_crear' %}" class="boton boton-primario">+ Reportar joya</a>
+</section>
+
+<section class="grilla-productos">
+    {% for joya in joyas %}
+        {% include 'transacciones/_tarjeta_joya.html' %}
+    {% empty %}
+        <div class="estado-vacio">
+            <p>No hay joyas perdidas registradas todavía.</p>
+            <a href="{% url 'transacciones:joya_crear' %}" class="boton boton-primario">Registrar primer reporte</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

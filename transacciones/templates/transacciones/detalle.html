@@ -1,1 +1,29 @@
-{{% extends "base.html" %}}
+{% extends 'base.html' %}
+
+{% block title %}{{ joya.nombre }}{% endblock %}
+
+{% block content %}
+<nav class="migas">
+    <a href="{% url 'transacciones:lista' %}">&larr; Volver al listado</a>
+</nav>
+
+<section class="panel-formulario">
+    <p class="eyebrow">{{ joya.get_causas_display }} &middot; {{ joya.fecha }}</p>
+    <h1 class="titulo-pagina">{{ joya.nombre }}</h1>
+
+    <p><strong>Motivo:</strong> {{ joya.motivo }}</p>
+    <p><strong>Encargado:</strong> {{ joya.encargado }}</p>
+    {% if joya.sede %}
+        <p><strong>Sede:</strong> {{ joya.sede }}</p>
+    {% endif %}
+    <p>
+        <strong>Estado:</strong>
+        {% if joya.estado %}Activa{% else %}Cerrada{% endif %}
+    </p>
+
+    <div class="detalle-acciones">
+        <a href="{% url 'transacciones:joya_editar' joya.pk %}" class="boton boton-primario">Editar</a>
+        <a href="{% url 'transacciones:joya_eliminar' joya.pk %}" class="boton boton-peligro">Eliminar</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,1 +1,16 @@
-{{% extends "base.html" %}}
+{% extends 'base.html' %}
+
+{% block title %}Eliminar {{ joya.nombre }}{% endblock %}
+
+{% block content %}
+<section class="panel-formulario panel-confirmacion">
+    <h1 class="titulo-pagina">¿Eliminar "{{ joya.nombre }}"?</h1>
+    <p class="subtitulo-pagina">Esta acción eliminará el reporte permanentemente.</p>
+
+    <form method="post" class="acciones-formulario acciones-confirmacion">
+        {% csrf_token %}
+        <a href="{% url 'transacciones:joya_detalle' joya.pk %}" class="boton boton-secundario">Cancelar</a>
+        <button type="submit" class="boton boton-peligro">Sí, eliminar</button>
+    </form>
+</section>
+{% endblock %}

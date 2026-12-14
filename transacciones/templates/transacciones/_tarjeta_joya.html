@@ -1,0 +1,13 @@
+<article class="tarjeta">
+    <div class="tarjeta-cuerpo">
+        <p class="tarjeta-etiqueta">{{ joya.get_causas_display }}</p>
+        <h2 class="tarjeta-titulo">
+            <a href="{% url 'transacciones:joya_detalle' joya.pk %}">{{ joya.nombre }}</a>
+        </h2>
+        <p class="tarjeta-descripcion">{{ joya.motivo }}</p>
+        <div class="tarjeta-pie">
+            <span>{{ joya.fecha }}</span>
+            <a href="{% url 'transacciones:joya_detalle' joya.pk %}" class="enlace-detalle">Ver reporte</a>
+        </div>
+    </div>
+</article>
